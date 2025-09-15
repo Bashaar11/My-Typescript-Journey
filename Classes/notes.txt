@@ -1,0 +1,513 @@
+tsc fileName.ts -> Command to run code
+tsc --watch -> Command to run code live in JS file
+tsc --init -> Command to add config file
+
+
+
+=================== BASIC TYPES ===================
+
+Primitive Types (number, string, boolean)
+Arrays
+Tuples
+Enums
+Any, Unkown, Void, Null, Undefined, Never
+
+number -> Number
+string -> in ""
+boolean -> true or false
+any -> Any type (Default type)
+unkown -> Similar as any but it's better, For example:
+let b: unknown
+
+b = 12
+b = "example"
+
+if (typeof b === 'string') {
+    b = 'hello';
+}
+It is necessary to check it's type before using it if it's default type is unknown.
+It will only run if b is a string, otherwise it will throw an error.
+
+void -> If function is returning nothing then you have to tell it that the function is returning void (nothing).
+It is necessary to write what type of data the function is returning.
+
+null -> If I am finding something and I didn't found it then it will be null.
+undefined -> If  any variable doesn't have any value then it will be undefined.
+never -> We use it when a function will not return anything and we want to throw an error.
+
+
+=================== PRIMITIVES and REFERENCE ===================
+
+{} [] () -> Reference            You can not copy Reference directly
+No Brackets -> Primitive         You can copy Primitive directly
+
+var a = [1,2,3] -> Reference | If you change value of b, value of a will be changed also
+var b = a -> It will not target value of a
+
+var a = 12 -> Primitive
+var b = a -> It will directly target value of a | If you change value of b value of a will still remain same
+
+
+
+=================== Type Inference and Type Annotations ===================
+
+Type Inference -> Find variable type on it's own, For example:
+let a = 12; -> number
+Type Annotations ->
+let a: string = "abc"; -> string
+let b: string | boolean | number; -> string, boolean, number
+
+
+
+=================== Interfaces and Type Alliases ===================
+
+Defining Interfaces:
+
+It makes an object shape and whenever you use it is function, when you call that function you have to give all the
+data that interface is asking for.For example:
+
+interface user2 {
+    name: string;
+    age: number;
+    email: string;
+    gender?: string; //Optional
+}
+
+
+
+Extended Interfaces
+
+Merge multiple Interfaces with same name or adding previous interface data by calling it in new interface.
+For example:
+
+interface user2 {
+    name: string;
+    age: number;
+    email: string;
+    gender?: string; //Optional
+}
+
+interface admin extends user2 {
+    admin: boolean
+}
+
+
+
+Type Alliases
+
+You can make your own types. For example:
+
+type ginti = number;
+let j: ginti;
+
+
+
+Union Types
+
+Adding multiple types in one type. For example:
+
+type stringOrNumber = string | number;
+
+
+
+Intersection Types
+
+You can add previous custom type to a new custom type. For example:
+
+type user3 = {
+    name: string;
+    age: number;
+    email: string;
+    gender?: string; //Optional
+}
+
+type admin2 = user3 & {
+    getDetails(user: string): void
+}
+
+function type(a: admin2) {
+    a.getDetails
+}
+
+
+
+There's two differences beween Types and Interfaces:
+
+1. You can merge multiple Interfaces by making Interfaces with same name but you can't do it with Types.
+2. Types are used to make custom types or merging multiple types as a single one and
+Interfaces are used to make object shapes.
+
+
+
+
+=================== Classes and Objects ===================
+
+Classes:
+
+A Class is like a template for creating objects. It lets you group related data (called properties)
+and actions (called methods) together.
+Think of it like a blueprint for a car—you can use the blueprint to make many cars,
+and each car will have the same basic parts, like wheels and an engine,
+but with different details like color or speed.
+
+
+
+this. Keyword
+
+this. is property to target the parent of the method (function in a class). For example:
+
+class device {
+    name = "Mobile";
+    price = 12000;
+    category = "Digital";
+
+    createDevice(){
+        this.name = "New Name"
+    }
+};
+
+
+
+========== Accesser Modifier ==========
+
+Access modifier is used to control the access of the class, method or property. There are 4
+
+Public:
+Public property can be changed anywhere in the code.
+
+
+
+Private:
+Private property can be changed only in the class where it is declared.
+
+
+
+Protected:
+Protected property can be changed in the class where it is declared and
+in the classes that are extended from it(It's parent class).
+
+
+
+========== Optional ==========
+
+readonly -> Value of that property will never get changed. For example:
+
+class user {
+    constructor(public readonly userName: string){};
+};
+
+
+
+========== Parameter Properties ==========
+
+Class Parameters are the values you pass when creating an object using the class.
+These parameters are usually handled inside the constructor,
+which is a special method used to initialize the object. For example:
+
+class user2 {
+    constructor(public userName: string, public age: number, public gender?: string){};
+};
+
+let ul = new user2("Ammar", 25);
+
+OR
+
+class user5 {
+    public userName;
+    public age;
+    public gender?;
+
+    constructor(userName: string, age: number, gender?: string){
+        this.userName = userName;
+        this.age = age;
+        this.gender = gender;
+    };
+};
+
+let ul2 = new user2("Ammar", 25);
+
+
+
+========== Getters and Setters ==========
+
+
+Getter:
+A getter is a method that takes value from property and give it to you.
+
+Setter:
+A setter is a method that takes value from you and set it to a property.
+
+
+
+========== Static Members ==========
+
+
+static -> It allows you to use the method or property without creating an variable or object of the class.
+
+
+
+========== Abstract Classes and Methods ==========
+
+
+Abstract Class is a base class that can’t be directly created or used in upcoming code.
+It can have both ready-to-use methods and abstract methods (empty ones)
+that must be filled in by classes that are extended by it.
+
+
+
+=================== Functions ===================
+
+
+========== Function Types ==========
+
+There are two types of Functions.
+
+1. Normal Functions For example:
+
+function login2(){
+    console.log("Logging in...");
+}
+
+login2();
+
+function login3(): string{
+    console.log("Logging in...");
+    return "logged in";
+}
+
+login3();
+
+2. Functions we declare in a function parameter. For example:
+
+function login4(name: string, cb: (arg: string) => void){
+    console.log("Logging in...");
+
+    cb("Hello World");
+};
+
+login4("Bashaar", (arg: string) => {
+    console.log(arg);
+}); 
+
+
+
+========== Optional and Default Parameters ==========
+
+Whenever you put ? after a parameter name, it becomes optional. For example:
+
+function abcd(name: string, age: number, gender: string = "Can't tell"){
+    console.log(name, age, gender);
+};
+
+abcd("Bashaar", 15, "Male");
+abcd("Ammar", 20);
+
+
+========== Rest Parameters ==========
+
+A Rest Parameter in TypeScript allows a function to accept an indefinite number of arguments as an array.
+It is denoted by ... followed by a parameter name. For example:
+
+function friends(...args: string[]){
+    console.log(args);
+};
+friends("Bashaar", "Ammar", "Ali");
+
+
+========== Spread Operator ==========
+
+Spread Operator copies data from one variable to another.
+It is also denoted by ... For example:
+
+let variable = [1, 2, 3, 4, 5];
+let anotherVariable = [...variable, "It's own data", 6]
+
+
+========== Function Overloading ==========
+
+Function overloading lets you write a function that can handle different types of input in different ways.
+It allows the same function to work with different numbers or types of arguments. For example:
+
+function one(a: string): void;
+function one(a: string, b: number): any;
+
+function one(a: any, b?: any){
+    if(typeof a === "string" && typeof b === undefined){
+        console.log("First Variable");
+    };
+    if(typeof a === "string" && typeof b === "number"){
+        console.log("Second Variable");
+        return "Second Variable";
+    } else{
+        throw new Error("Error");
+    };
+};
+
+one("Hello World");
+one("Hello World", 11);
+
+
+
+
+=================== Generics ===================
+
+Generics let you write flexible and reusable code.
+They work like placeholders for types, so your functions or classes can work with any type you pass in.
+
+========== Generics Functions ==========
+
+Generic functions in TypeScript let you create functions that work with different types without repeating code.
+Instead of fixing the type, you use a placeholder type (like <T>) that gets set when the function is used.
+For example:
+
+function print<T>(value: T) {
+    console.log(value);
+};
+
+function print2<T>(a: T, b: T): T {
+    return "Hello World" //False
+};
+
+function print3<T>(a: number, b: T): T {
+    return "Hello World" as T
+};
+
+function print4<T>(a: T, b: string): T {
+    return <T> "Hello World"
+};
+
+print<string>("Bashaar");
+print2(11, 13);
+print3(12, "String");
+print4(12, "String");
+
+function log<B>(val: B){
+    console.log(val);
+};
+
+log("Bashaar");
+log(12);
+
+
+========== Generics Interfaces ==========
+
+It's same like Generic Functions but you have to tell which type is correct. For example:
+
+interface Box<T> {
+    name: string;
+    email: string;
+    key: T;
+};
+
+function container(obj: Box<number>){};
+
+container({name: "Bashaar", email: "bashaar@gmail.com", key: 123});
+
+
+========== Generics Classes ==========
+
+It's also same but the difference is that you can use the Generic Type in the class properties and methods.
+For example:
+
+class ID<T> {
+    constructor(public name: string, public uniqueID: T){};
+};
+let id = new ID("Bashaar", 123);
+
+
+
+=================== Modules ===================
+
+Exporting and Importing files(Modules).
+
+For example:
+
+export function addPayment(){};
+export function getDetails(){};
+
+// import { addPayment, getDetails } from './script.ts';
+
+
+========== Default Export ==========
+
+export default class userID {
+    constructor(public name: string, public id: number){};
+};
+
+// import userID from './script.ts';
+
+
+
+=================== Type Assertions ===================
+
+Type Assertions are a way to tell the compiler to treat a value as a specific type,
+even if TypeScript can’t figure it out by itself. It’s like saying, “I know this value is of this type, trust me!”
+For example:
+
+let num3: any = 12;
+
+(num3 as string);
+<string>num3;
+
+
+========== Type Casting ==========
+
+When you use it for a value, the value will get undefined or null. For example:
+
+let num17: null | undefined | string;
+num17 = "11";
+num17!
+
+
+
+=================== Type Guards ===================
+
+Type guards are ways to narrow down the type of a variable within a certain scope.
+They help TypeScript understand what type a variable is at a specific point in your code,
+so you can use properties or methods specific to that type.
+For example:
+
+function  car(color: string | number | boolean){
+    if (typeof color === 'string'){
+        console.log("string");
+    } else if (typeof color === 'number'){
+        console.log("number");
+    } else{
+        throw new Error("Invalid color");
+    };
+};
+
+car("Black");
+car(15);
+car(true);
+
+
+========== typeof and instanceof ==========
+
+typeof and instanceof are both type guards in TypeScript that help you check the type of a variable at runtime.
+For example:
+
+class tvRemote {
+    switchTvOff(){
+        console.log("TV is off");
+    };
+};
+
+class carRemote {
+    switchCarOff() {
+        console.log("Car is off");
+    };
+};
+
+let tv = new tvRemote();
+let car_remote = new carRemote();
+
+function switchingOff(off: tvRemote | carRemote) {
+    if (off instanceof tvRemote) {
+        off.switchTvOff();
+    } else if (off instanceof carRemote) {
+        off.switchCarOff();
+    } else {
+        throw new Error("Invalid object");
+    };
+};
